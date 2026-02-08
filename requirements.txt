@@ -1,0 +1,17 @@
+# Core dependencies
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Data sources
+pandas-datareader>=0.10.0    # Primary: Stooq (recommended for reproducibility)
+yfinance>=0.2.0              # Fallback: convenient but may be flaky
+
+# UI
+streamlit>=1.30.0
+plotly>=5.18.0
+
+# Config
+pyyaml>=6.0
+
+# Testing
+pytest>=7.4.0

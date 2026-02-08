@@ -1,0 +1,29 @@
+tickers: [VTI, VXUS, BND, BNDX]
+targets:
+  VTI: 0.50
+  VXUS: 0.20
+  BND: 0.20
+  BNDX: 0.10
+
+policy:
+  frequency: monthly           # weekly | monthly
+  trigger_type: absolute       # absolute | relative
+  band_absolute: 0.05          # ±5 percentage points
+  band_relative: 0.25          # ±25% of target
+  rebalance_destination: target  # target (full snap-back) | band (minimal)
+
+constraints:
+  min_trade_notional: 25       # Skip trades below $25
+  max_trades: 5                # Maximum trades per rebalance
+  fractional_shares: true      # Allow fractional shares (recommended)
+  transaction_cost_bps: 10     # 10 basis points per trade
+
+data:
+  source: stooq                # stooq (recommended) | yfinance | auto
+  missing_data: drop           # drop | ffill (forward-fill with logging)
+
+backtest:
+  start_date: "2020-01-01"
+  end_date: "2024-12-31"
+  initial_cash: 100000
+  trade_timing: next_day       # next_day (recommended, no look-ahead) | same_day
